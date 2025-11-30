@@ -1,0 +1,14 @@
+server:
+  port: 8080
+  # tomcat:
+  #   threads:
+  #     max: 20
+spring:
+  threads:
+    virtual:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

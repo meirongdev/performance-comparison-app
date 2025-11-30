@@ -1,0 +1,49 @@
+# EditorConfig for the virtualthread project
+# top-most EditorConfig file
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{java,gradle,groovy,kt,kts}]
+# Java/Kotlin/Gradle source files
+indent_style = space
+indent_size = 2
+continuation_indent_size = 4
+max_line_length = 120
+
+[*.xml]
+indent_style = space
+indent_size = 2
+
+[*.yml|*.yaml]
+# YAML files (application.yml etc.)
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.properties]
+indent_style = space
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.{sh,bash,zsh}]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+[*.{gradlew,gradlew.bat}]
+charset = utf-8
+end_of_line = lf
+
+# End of .editorconfig

@@ -1,0 +1,42 @@
+services:
+  # 场景 1: 传统平台线程 (Platform Threads)
+  # 测试接口: /mvc
+  app-platform:
+    build: .
+    image: performance-app:latest
+    container_name: bench-platform
+    ports:
+      - "8081:8080"
+    environment:
+      - SPRING_THREADS_VIRTUAL_ENABLED=false
+    mem_limit: 512M
+    cpus: '0.5'
+    cpuset: "0"
+
+  # 场景 2: 虚拟线程 (Virtual Threads)
+  # 测试接口: /mvc
+  app-virtual:
+    image: performance-app:latest
+    container_name: bench-virtual
+    ports:
+      - "8082:8080"
+    environment:
+      - SPRING_THREADS_VIRTUAL_ENABLED=true
+    mem_limit: 512M
+    cpus: '0.5'
+    cpuset: "0"
+
+  # 场景 3: WebFlux (Reactive)
+  # 测试接口: /webflux
+  # 注意：虽然是同一个镜像，但我们用它来专门测 WebFlux 接口
+  # WebFlux 对线程模型不敏感，这里用默认配置即可
+  app-webflux:
+    image: performance-app:latest
+    container_name: bench-webflux
+    ports:
+      - "8083:8080"
+    environment:
+      - SPRING_THREADS_VIRTUAL_ENABLED=false
+    mem_limit: 512M
+    cpus: '0.5'
+    cpuset: "0"
